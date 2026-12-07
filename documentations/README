@@ -1,1 +1,24 @@
 ### by end of this project, this folder should have any related documentations into how to clone and use this repo
+
+### talking points
+
+#### Architecture and critical reflection
+
+- How the components fit together, technology choices, trade-offs and improvements
+
+#### Implementation
+
+- authentication, validation and Piazza rules
+- Here we can briefly mention different authentication methods (basic, OAuth2, JWT, etc).
+
+#### Automated testing
+
+- Summary of unit/API tests, results, isolation, representative cases and limitations
+
+#### Containerisation
+
+- Image design, registry reference and VM execution
+
+#### Kubernetes deployment
+
+- Deployment, storage, Pod replacement, update and cleanup
