@@ -5,6 +5,7 @@
 #### Architecture and critical reflection
 
 - How the components fit together, technology choices, trade-offs and improvements
+- We can briefly mention How SQLAlchemy works and why using SQLLite alone is not durable
 
 #### Implementation
 
