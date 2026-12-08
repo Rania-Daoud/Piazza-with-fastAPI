@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 import jwt
 from DB import models
 from DB.database import SessionLocal
@@ -7,7 +8,9 @@ from jwt.exceptions import InvalidTokenError
 from datetime import datetime, timezone, timedelta
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
-SECRET_KEY = os.environ["JWT_SECRET"]
+load_dotenv()
+
+SECRET_KEY = os.getenv("JWT_SECRET") or ""
 if len(SECRET_KEY) < 32:
     raise RuntimeError("JWT_SECRET must contain at least 32 characters")
 ALGORITHM = "HS256"
