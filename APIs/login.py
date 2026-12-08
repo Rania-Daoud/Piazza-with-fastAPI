@@ -1,3 +1,4 @@
+from Authentication.JWT import create_access_token
 from DB import models
 from utils import user
 from fastapi import APIRouter
@@ -23,7 +24,9 @@ def login(user: user.UserRegister):
             verified_password = verify_password(
                 user.password, matching_user.hashed_password
             )
-            return {"found": verified_password}
+            if verified_password:
+                token = create_access_token({"sub": user.email})
+                return {"access_token": token, "token_type": "bearer"}
         return {"found": False}
     finally:
         db.close()
