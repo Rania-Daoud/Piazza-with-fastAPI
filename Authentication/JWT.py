@@ -1,12 +1,19 @@
-from datetime import datetime, timedelta, timezone
 import os
 import jwt
+from DB import models
+from DB.database import SessionLocal
+from fastapi import Depends, HTTPException
+from jwt.exceptions import InvalidTokenError
+from datetime import datetime, timezone, timedelta
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 SECRET_KEY = os.environ["JWT_SECRET"]
 if len(SECRET_KEY) < 32:
     raise RuntimeError("JWT_SECRET must contain at least 32 characters")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
+
+bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def create_access_token(data: dict):
@@ -16,3 +23,36 @@ def create_access_token(data: dict):
     to_encode.update({"exp": expire})
 
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+):
+    if credentials is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+
+    token = credentials.credentials
+
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+            options={"require": ["exp", "sub"]},
+        )
+
+        email = payload.get("sub")
+
+        if not isinstance(email, str) or not email:
+            raise HTTPException(status_code=401, detail="Invalid token")
+
+    except InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+    db = SessionLocal()
+    user = db.query(models.User).filter(models.User.email_address == email).first()
+
+    if user is None:
+        raise HTTPException(status_code=401, detail="User not found")
+
+    return user
