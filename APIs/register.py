@@ -1,9 +1,9 @@
+from DB import models
+from utils import user
 from sqlite3 import IntegrityError
+from DB.database import SessionLocal
 from fastapi import APIRouter, HTTPException
 from Authentication.hash import hash_password
-from DB import models
-from DB.database import SessionLocal
-from utils import user
 
 router = APIRouter()
 

@@ -1,6 +1,5 @@
-from sqlalchemy import Column, Integer, String
-
 from DB.database import Base
+from sqlalchemy import Column, String, Integer
 
 
 class User(Base):

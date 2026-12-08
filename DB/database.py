@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
 
 DATABASE_PATH = "piazza.db"
 DATABASE_URL = f"sqlite:///{DATABASE_PATH}"

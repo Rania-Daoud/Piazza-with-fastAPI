@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import Field, EmailStr, BaseModel
 
 
 class UserRegister(BaseModel):
