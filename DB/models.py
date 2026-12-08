@@ -1,5 +1,5 @@
 from DB.database import Base
-from sqlalchemy import Column, String, Integer, ARRAY, TIMESTAMP
+from sqlalchemy import Column, String, Integer, TIMESTAMP
 
 
 class User(Base):
@@ -18,10 +18,26 @@ class Post(Base):
     author = Column(String, nullable=False)
     title = Column(String, nullable=False)
     message = Column(String, nullable=False)
-    topics = Column(ARRAY, nullable=False)
-    comments = Column(ARRAY, nullable=False)
+    topics = Column(String, nullable=False)
     creation_timestamp = Column(TIMESTAMP, nullable=False)
     expiry_timestamp = Column(TIMESTAMP, nullable=False)
     status = Column(String, nullable=False)
-    likes = Column(Integer, index=True)
-    dislikes = Column(Integer, index=True)
+
+
+class Comments(Base):
+    __tablename__ = "comments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    content = Column(String, nullable=False)
+    post_id = Column(Integer, nullable=False)
+    author = Column(String, nullable=False)
+    creation_timestamp = Column(TIMESTAMP, nullable=False)
+
+
+class reactions(Base):
+    __tablename__ = "reactions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user = Column(String, nullable=False)
+    post_id = Column(Integer, nullable=False)
+    type = Column(Integer, nullable=False)
