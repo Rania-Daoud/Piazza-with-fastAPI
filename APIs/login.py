@@ -25,7 +25,7 @@ def login(user: user.UserRegister):
                 user.password, matching_user.hashed_password
             )
             if verified_password:
-                token = create_access_token({"sub": user.email})
+                token = create_access_token({"sub": user.email_address})
                 return {"access_token": token, "token_type": "bearer"}
         return {"found": False}
     finally:

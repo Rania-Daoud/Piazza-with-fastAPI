@@ -1,7 +1,7 @@
 import os
-from dotenv import load_dotenv
 import jwt
 from DB import models
+from dotenv import load_dotenv
 from DB.database import SessionLocal
 from fastapi import Depends, HTTPException
 from jwt.exceptions import InvalidTokenError
