@@ -1,6 +1,6 @@
 from DB import models
 from utils import user
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from DB.database import SessionLocal
 from Authentication.hash import verify_password
 from Authentication.JWT import create_access_token
@@ -27,6 +27,9 @@ def login(user: user.UserRegister):
             if verified_password:
                 token = create_access_token({"sub": user.email_address})
                 return {"access_token": token, "token_type": "bearer"}
-        return {"found": False}
+        raise HTTPException(
+            status_code=403,
+            detail="Wrong user id or password, please try again",
+        )
     finally:
         db.close()
