@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from DB import models
 from sqlalchemy import or_
 from fastapi import APIRouter
@@ -11,12 +13,14 @@ router = APIRouter()
 def get_most_active(topic: str):
     db = SessionLocal()
     try:
-        print(topic)
         filter_list = [models.Post.topics.contains(topic)]
 
-        posts = db.query(models.Post).filter(or_(*filter_list))
+        posts = (
+            db.query(models.Post)
+            .filter(or_(*filter_list))
+            .filter(models.Post.expiry_timestamp > datetime.now())
+        )
         top_post: FullPost = {}
-        print(posts)
 
         for post in posts:
             reaction = (
