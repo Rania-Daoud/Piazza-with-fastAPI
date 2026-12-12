@@ -1,7 +1,7 @@
 from DB import models
 from utils import user
-from sqlite3 import IntegrityError
 from DB.database import SessionLocal
+from sqlalchemy.exc import IntegrityError
 from fastapi import APIRouter, HTTPException
 from Authentication.hash import hash_password
 
@@ -23,6 +23,9 @@ def register(user: user.UserRegister):
         return user_model
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Course code already exists")
+        raise HTTPException(status_code=409, detail="Conflict: user already exists")
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Failure: {e}")
     finally:
         db.close()
