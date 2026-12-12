@@ -1,3 +1,5 @@
+from sqlalchemy import update
+
 from DB import models
 from datetime import datetime
 from sqlite3 import IntegrityError
@@ -31,9 +33,29 @@ def react(
                 status_code=410,
                 detail="Error: This post expired, you can no longer comment",
             )
-        db.add(react_model)
-        db.commit()
-        db.refresh(react_model)
+
+        duplicate_reaction = (
+            db.query(models.reactions)
+            .filter(
+                models.reactions.post_id == post_id
+                and models.reactions.user == current_user
+            )
+            .first()
+            .id
+        )
+
+        if duplicate_reaction:
+            statement = (
+                update(models.reactions)
+                .where(models.reactions.id == duplicate_reaction)
+                .values(type=reaction.type)
+            )
+            db.execute(statement)
+            db.commit()
+        else:
+            db.add(react_model)
+            db.commit()
+            db.refresh(react_model)
         return react_model
     except IntegrityError:
         db.rollback()
