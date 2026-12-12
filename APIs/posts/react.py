@@ -1,8 +1,6 @@
-from sqlalchemy import update
-
 from DB import models
 from datetime import datetime
-from sqlite3 import IntegrityError
+from sqlalchemy import update
 from DB.database import SessionLocal
 from utils.post import ReactionCreate
 from APIs.posts.fetch_one import get_post
@@ -57,8 +55,8 @@ def react(
             db.commit()
             db.refresh(react_model)
         return react_model
-    except IntegrityError:
+    except HTTPException as e:
         db.rollback()
-        raise HTTPException(status_code=409)
+        raise HTTPException(status_code=e.status_code, detail=f"Failure: {e}")
     finally:
         db.close()
