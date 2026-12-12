@@ -18,7 +18,7 @@ def create_post(
         author=current_user.email_address,
         title=post.title,
         message=post.message,
-        topics=post.message,
+        topics=post.topics,
         creation_timestamp=datetime.now(),
         expiry_timestamp=post.expiry_timestamp,
         status="Active",
