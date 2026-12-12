@@ -7,3 +7,7 @@ class PostCreate(BaseModel):
     message: str = Field(min_length=3, max_length=100)
     topics: str
     expiry_timestamp: datetime
+
+
+class ReactionCreate(BaseModel):
+    type: str = "LIKE" or "DISLIKE"

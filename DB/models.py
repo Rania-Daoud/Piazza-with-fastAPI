@@ -40,4 +40,4 @@ class reactions(Base):
     id = Column(Integer, primary_key=True, index=True)
     user = Column(String, nullable=False)
     post_id = Column(Integer, nullable=False)
-    type = Column(Integer, nullable=False)
+    type = Column(String, nullable=False)
