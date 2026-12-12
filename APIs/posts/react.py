@@ -31,6 +31,11 @@ def react(
                 status_code=410,
                 detail="Error: This post expired, you can no longer comment",
             )
+        if post.author == current_user.email_address:
+            raise HTTPException(
+                status_code=403,
+                detail="Error: Users can't react to their own posts",
+            )
 
         duplicate_reaction = (
             db.query(models.reactions)
