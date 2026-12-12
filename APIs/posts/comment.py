@@ -10,7 +10,7 @@ from fastapi import Depends, APIRouter, HTTPException
 router = APIRouter()
 
 
-@router.post("/{post_id}/comments")
+@router.post("/{post_id}/comments", status_code=201)
 def react(
     post_id: int,
     current_user: models.User = Depends(get_current_user),
@@ -29,7 +29,7 @@ def react(
             raise HTTPException(status_code=404, detail="Error: Post not found")
         if datetime.now() > post.expiry_timestamp:
             raise HTTPException(
-                status_code=410,
+                status_code=409,
                 detail="Error: This post expired, you can no longer comment",
             )
         db.add(comment_model)

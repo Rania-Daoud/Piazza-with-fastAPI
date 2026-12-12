@@ -8,7 +8,7 @@ from Authentication.hash import hash_password
 router = APIRouter()
 
 
-@router.post("/register")
+@router.post("/register", status_code=201)
 def register(user: user.UserRegister):
     user_model = models.User(
         name=user.name,

@@ -8,7 +8,7 @@ from Authentication.JWT import create_access_token
 router = APIRouter()
 
 
-@router.post("/login")
+@router.post("/login", status_code=200)
 def login(user: user.UserRegister):
     db = SessionLocal()
     try:

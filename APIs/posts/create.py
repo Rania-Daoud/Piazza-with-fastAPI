@@ -9,7 +9,7 @@ from fastapi import Depends, APIRouter, HTTPException
 router = APIRouter()
 
 
-@router.post("/")
+@router.post("/", status_code=201)
 def create_post(
     current_user: models.User = Depends(get_current_user), post: PostCreate = None
 ):

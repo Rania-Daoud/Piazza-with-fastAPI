@@ -5,7 +5,7 @@ from fastapi import APIRouter, HTTPException
 router = APIRouter()
 
 
-@router.get("/{post_id}")
+@router.get("/{post_id}", status_code=200)
 def get_post(post_id: int):
     db = SessionLocal()
     try:

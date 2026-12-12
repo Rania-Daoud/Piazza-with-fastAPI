@@ -9,7 +9,7 @@ from DB.database import SessionLocal
 router = APIRouter()
 
 
-@router.get("/", name="sports")
+@router.get("/", name="sports", status_code=200)
 def get_most_active(topic: str):
     db = SessionLocal()
     try:
