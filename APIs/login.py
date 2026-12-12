@@ -1,7 +1,7 @@
 from DB import models
 from utils import user
-from fastapi import APIRouter, HTTPException
 from DB.database import SessionLocal
+from fastapi import APIRouter, HTTPException
 from Authentication.hash import verify_password
 from Authentication.JWT import create_access_token
 

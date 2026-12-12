@@ -1,7 +1,9 @@
 from DB import models
+from datetime import datetime
 from sqlite3 import IntegrityError
 from DB.database import SessionLocal
 from utils.post import ReactionCreate
+from APIs.posts.fetch_one import get_post
 from Authentication.JWT import get_current_user
 from fastapi import Depends, APIRouter, HTTPException
 
@@ -21,6 +23,14 @@ def react(
     )
     db = SessionLocal()
     try:
+        post = get_post(post_id)
+        if not post:
+            raise HTTPException(status_code=404, detail="Error: Post not found")
+        if datetime.now() > post.expiry_timestamp:
+            raise HTTPException(
+                status_code=410,
+                detail="Error: This post expired, you can no longer comment",
+            )
         db.add(react_model)
         db.commit()
         db.refresh(react_model)
