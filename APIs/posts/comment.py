@@ -1,3 +1,4 @@
+from APIs.posts.fetch_one import get_post
 from DB import models
 from datetime import datetime
 from sqlite3 import IntegrityError
@@ -23,12 +24,20 @@ def react(
     )
     db = SessionLocal()
     try:
+        post = get_post(post_id)
+        if not post:
+            raise HTTPException(status_code=404, detail="Error: Post not found")
+        if datetime.now() > post.expiry_timestamp:
+            raise HTTPException(
+                status_code=410,
+                detail="Error: This post expired, you can no longer comment",
+            )
         db.add(comment_model)
         db.commit()
         db.refresh(comment_model)
         return comment_model
-    except Exception as e:
+    except HTTPException as e:
         db.rollback()
-        raise HTTPException(status_code=500, detail=f"Failure: {e}")
+        raise HTTPException(status_code=e.status_code, detail=f"Failure: {e}")
     finally:
         db.close()
