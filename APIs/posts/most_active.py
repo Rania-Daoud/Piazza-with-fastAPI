@@ -1,16 +1,19 @@
-from datetime import datetime
-
 from DB import models
 from sqlalchemy import or_
-from fastapi import APIRouter
+from datetime import datetime
 from utils.post import FullPost
 from DB.database import SessionLocal
+from fastapi import Depends, APIRouter
+from Authentication.JWT import get_current_user
 
 router = APIRouter()
 
 
 @router.get("/", name="sports", status_code=200)
-def get_most_active(topic: str):
+def get_most_active(
+    topic: str,
+    current_user: models.User = Depends(get_current_user),
+):
     db = SessionLocal()
     try:
         filter_list = [models.Post.topics.contains(topic)]
