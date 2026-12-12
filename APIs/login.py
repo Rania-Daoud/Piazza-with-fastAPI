@@ -28,7 +28,7 @@ def login(user: user.UserRegister):
                 token = create_access_token({"sub": user.email_address})
                 return {"access_token": token, "token_type": "bearer"}
         raise HTTPException(
-            status_code=403,
+            status_code=401,
             detail="Wrong user id or password, please try again",
         )
     finally:

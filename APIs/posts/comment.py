@@ -27,8 +27,8 @@ def react(
         db.commit()
         db.refresh(comment_model)
         return comment_model
-    except IntegrityError:
+    except Exception as e:
         db.rollback()
-        raise HTTPException(status_code=409)
+        raise HTTPException(status_code=500, detail=f"Failure: {e}")
     finally:
         db.close()
