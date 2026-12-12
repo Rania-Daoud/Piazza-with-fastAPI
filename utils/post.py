@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from pydantic import Field, BaseModel
 
 
@@ -10,7 +11,7 @@ class PostCreate(BaseModel):
 
 
 class ReactionCreate(BaseModel):
-    type: str = "LIKE" or "DISLIKE"
+    type: Literal["LIKE", "DISLIKE"]
 
 
 class CommentCreate(BaseModel):
@@ -25,5 +26,5 @@ class FullPost(BaseModel):
     topics: str
     creation_timestamp: datetime
     expiry_timestamp: datetime
-    status: str = "Active" or "Archived"
+    status: Literal["Active", "Archived"]
     reactions_count: int
