@@ -11,3 +11,7 @@ class PostCreate(BaseModel):
 
 class ReactionCreate(BaseModel):
     type: str = "LIKE" or "DISLIKE"
+
+
+class CommentCreate(BaseModel):
+    content: str
