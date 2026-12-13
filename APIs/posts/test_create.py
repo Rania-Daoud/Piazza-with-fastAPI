@@ -110,3 +110,16 @@ def test_create_health_post(test_db):
         headers=headers,
     )
     assert post.status_code == 201
+
+    # getting the health posts
+    health_post = client.get(
+        "/posts/?topic=Health",
+        headers=headers,
+    )
+
+    post_content = from_json(health_post.read())
+
+    assert health_post.status_code == 200
+    assert post_content[0]["message"] == "this post is written by Nestor for testing"
+    assert post_content[0]["author"] == "Nestor@example.com"
+    assert post_content[0]["topics"] == ["Health"]
