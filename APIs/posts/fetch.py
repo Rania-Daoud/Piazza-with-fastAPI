@@ -1,3 +1,7 @@
+import urllib
+
+from sqlalchemy import column
+
 from DB import models
 from DB.database import get_db
 from sqlalchemy.orm import Session
@@ -10,10 +14,22 @@ router = APIRouter()
 
 @router.get("/", status_code=200)
 def getposts(
-    current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    topic: str = None,
+    status: str = None,
 ):
     try:
-        posts = db.query(models.Post).all()
+        posts_query = db.query(models.Post)
+
+        if status:
+            posts_query = posts_query.filter(models.Post.status == status)
+
+        posts = posts_query.all()
+
+        if topic:
+            posts = filter(lambda x: topic in list(x.topics), posts)
+
         full_posts: list[FullPost] = []
         for post in posts:
             comments = get_comments(post, db)

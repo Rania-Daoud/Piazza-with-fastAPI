@@ -10,20 +10,17 @@ from Authentication.JWT import get_current_user
 router = APIRouter()
 
 
-@router.get("/", name="sports", status_code=200)
+@router.get("/{topic}", status_code=200)
 def get_most_active(
     topic: str,
     current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     try:
-        filter_list = [models.Post.topics.contains(topic)]
-
-        posts = (
-            db.query(models.Post)
-            .filter(or_(*filter_list))
-            .filter(models.Post.expiry_timestamp > datetime.now())
+        posts = db.query(models.Post).filter(
+            models.Post.expiry_timestamp > datetime.now()
         )
+        posts = filter(lambda x: topic in list(x.topics), posts)
         top_post: PostWithReactins = {}
 
         for post in posts:

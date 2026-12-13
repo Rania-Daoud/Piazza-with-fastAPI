@@ -2,6 +2,11 @@ from DB.database import Base
 from sqlalchemy import Column, PickleType, String, Integer, TIMESTAMP, ARRAY
 
 
+def is_Y_subset_of_x(x: set, y: set):
+    print("invoked")
+    return x.__contains__(y)
+
+
 class User(Base):
     __tablename__ = "users"
 
@@ -18,7 +23,7 @@ class Post(Base):
     author = Column(String, nullable=False)
     title = Column(String, nullable=False)
     message = Column(String, nullable=False)
-    topics = Column(PickleType, nullable=False)
+    topics = Column(PickleType(comparator=is_Y_subset_of_x), nullable=False)
     creation_timestamp = Column(TIMESTAMP, nullable=False)
     expiry_timestamp = Column(TIMESTAMP, nullable=False)
     status = Column(String, nullable=False)
