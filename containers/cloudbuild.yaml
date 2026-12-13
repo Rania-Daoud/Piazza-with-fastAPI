@@ -1,0 +1,9 @@
+
+steps:
+- name: "gcr.io/cloud-builders/docker"
+  args:
+  - build
+  - "--tag=europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v1"
+  - "--file=containers/Dockerfile"
+  - .
+
