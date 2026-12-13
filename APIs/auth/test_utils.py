@@ -14,7 +14,6 @@ TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engin
 
 def override_get_db():
     try:
-        print("here")
         db = TestingSessionLocal()
         yield db
     finally:
