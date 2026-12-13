@@ -1,9 +1,9 @@
 from fastapi.testclient import TestClient
 import pytest
-from test_utils import app, test_db
+from utils.test_utils import app, test_db
 
 
-def test_registration_login_and_profile(test_db):
+def test_registration_success(test_db):
     client = TestClient(app())
 
     USER_OLGA = {
