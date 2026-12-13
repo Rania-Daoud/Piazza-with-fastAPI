@@ -4,3 +4,4 @@ __pycache__
 piazza.db
 .env
 draft.md
+test.db
