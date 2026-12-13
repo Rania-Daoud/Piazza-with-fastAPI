@@ -10,7 +10,7 @@ from Authentication.JWT import get_current_user
 router = APIRouter()
 
 
-@router.get("/{topic}", status_code=200)
+@router.get("/", status_code=200)
 def get_most_active(
     topic: str,
     current_user: models.User = Depends(get_current_user),
