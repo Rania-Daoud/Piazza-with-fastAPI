@@ -24,10 +24,10 @@ def react(
         content=comment.content,
     )
     try:
-        post = get_post(post_id)
+        post = get_post(post_id, current_user, db)
         if not post:
             raise HTTPException(status_code=404, detail="Error: Post not found")
-        if datetime.now() > post.expiry_timestamp:
+        if datetime.now() > post["expiry_timestamp"]:
             raise HTTPException(
                 status_code=409,
                 detail="Error: This post expired, you can no longer comment",
