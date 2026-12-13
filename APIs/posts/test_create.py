@@ -4,7 +4,6 @@ from pydantic_core import from_json
 from utils.test_utils import app, test_db
 from fastapi.testclient import TestClient
 from Authentication.JWT import create_access_token
-import numpy
 
 
 def insert_users(client):
@@ -20,6 +19,15 @@ def insert_users(client):
         client.post("/auth/register", json=user)
         for user in map(user_json, ["Olga", "Nick", "Mary", "Nestor"])
     ]
+
+
+def create_post(user, topics=["Sport"]):
+    return {
+        "title": f"{user} post",
+        "message": f"this post is written by {user} for testing",
+        "topics": topics,
+        "expiry_timestamp": "2026-12-15T10:41:38.322Z",
+    }
 
 
 def test_post_creation_auth_failure(test_db):
@@ -43,14 +51,6 @@ def test_post_creation_auth_failure(test_db):
 def test_post_creation_success(test_db):
     client = TestClient(app())
     insert_users(client)
-
-    def create_post(user):
-        return {
-            "title": f"{user} post",
-            "message": f"this post is written by {user} for testing",
-            "topics": ["sports"],
-            "expiry_timestamp": "2026-12-15T10:41:38.322Z",
-        }
 
     # Olga
     access_token = create_access_token({"sub": "Olga@example.com"})
@@ -95,3 +95,18 @@ def test_post_creation_success(test_db):
         assert post["likes"] == 0
         assert post["dislikes"] == 0
         assert post["comments"] == []
+
+
+def test_create_health_post(test_db):
+    client = TestClient(app())
+    insert_users(client)
+
+    access_token = create_access_token({"sub": "Nestor@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+
+    post = client.post(
+        "/posts",
+        json=create_post("Nestor", ["Health"]),
+        headers=headers,
+    )
+    assert post.status_code == 201
