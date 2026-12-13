@@ -20,17 +20,18 @@ def insert_users(client):
     ]
 
 
+def create_post(user):
+    return {
+        "title": f"{user} post",
+        "message": f"this post is written by {user} for testing",
+        "topics": "Tech",
+        "expiry_timestamp": "2026-12-15T10:41:38.322Z",
+    }
+
+
 def test_post_reaction_success(test_db):
     client = TestClient(app())
     insert_users(client)
-
-    def create_post(user):
-        return {
-            "title": f"{user} post",
-            "message": f"this post is written by {user} for testing",
-            "topics": "Tech",
-            "expiry_timestamp": "2026-12-15T10:41:38.322Z",
-        }
 
     # Mary creating post
 
@@ -78,14 +79,6 @@ def test_post_reaction_success(test_db):
 def test_reaction_like_dislike(test_db):
     client = TestClient(app())
     insert_users(client)
-
-    def create_post(user):
-        return {
-            "title": f"{user} post",
-            "message": f"this post is written by {user} for testing",
-            "topics": "Tech",
-            "expiry_timestamp": "2026-12-15T10:41:38.322Z",
-        }
 
     # Mary creating post
 
@@ -148,3 +141,26 @@ def test_reaction_like_dislike(test_db):
     assert post["likes"] == 1
     assert post["dislikes"] == 0
     assert post["comments"] == []
+
+
+def test_reaction_to_your_post_failure(test_db):
+    client = TestClient(app())
+    insert_users(client)
+
+    # Mary creating post
+    access_token = create_access_token({"sub": "Mary@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+    post = client.post(
+        "/posts",
+        json=create_post("Mary"),
+        headers=headers,
+    )
+
+    # Mary reacting to her own post
+    response = client.put(
+        "/posts/1/reaction",
+        json={"type": "LIKE"},
+        headers=headers,
+    )
+    assert response.status_code == 403
+    assert "Users can't react to their own posts" in str(response.json())
