@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 from Authentication.JWT import get_current_user
 from fastapi import Depends, APIRouter, HTTPException, HTTPException
 
+from utils.post import FullPost, get_comments, get_reactions_count
+
 router = APIRouter()
 
 
@@ -17,6 +19,12 @@ def get_post(
         post = db.query(models.Post).filter(models.Post.id == post_id).first()
         if post is None:
             raise HTTPException(status_code=404, detail="post not found")
-        return post
+
+        comments = get_comments(post, db)
+        likes_cnt, dislikes_cnt = get_reactions_count(post, db)
+        fullpost: FullPost = dict(
+            post.__dict__, likes=likes_cnt, dislikes=dislikes_cnt, comments=comments
+        )
+        return fullpost
     finally:
         db.close()

@@ -3,33 +3,9 @@ from DB.database import get_db
 from sqlalchemy.orm import Session
 from fastapi import Depends, APIRouter
 from Authentication.JWT import get_current_user
-from utils.post import FullPost
+from utils.post import FullPost, get_comments, get_reactions_count
 
 router = APIRouter()
-
-
-def get_comments(post: models.Post, db: Session):
-    comments = (
-        db.query(models.Comments).filter(models.Comments.post_id == post.id).all()
-    )
-    return comments
-
-
-def get_reactions_count(post: models.Post, db: Session):
-    likes = (
-        db.query(models.reactions)
-        .filter(models.reactions.post_id == post.id)
-        .filter(models.reactions.type == "LIKE")
-        .count()
-    )
-
-    dislikes = (
-        db.query(models.reactions)
-        .filter(models.reactions.post_id == post.id)
-        .filter(models.reactions.type == "DISLIKE")
-        .count()
-    )
-    return likes, dislikes
 
 
 @router.get("/", status_code=200)
