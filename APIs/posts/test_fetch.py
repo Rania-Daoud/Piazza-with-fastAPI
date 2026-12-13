@@ -111,3 +111,35 @@ def test_fetching_many_with_reaction_and_comments(test_db):
     assert post["likes"] == 0
     assert post["dislikes"] == 0
     assert post["comments"][0]["content"] == "this is a comment from Mary"
+
+
+def test_fetching_expired_posts_none(test_db):
+    client = TestClient(app())
+    insert_users(client)
+
+    # Mary creating post
+    access_token = create_access_token({"sub": "Mary@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+    post = client.post(
+        "/posts",
+        json=create_post("Mary"),
+        headers=headers,
+    )
+
+    # Olga creating post
+    access_token = create_access_token({"sub": "Olga@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+    post = client.post(
+        "/posts",
+        json=create_post("Olga"),
+        headers=headers,
+    )
+
+    # getting all posts
+    posts = client.get(
+        "/posts/?status=INACTIVE",
+        headers=headers,
+    )
+    posts_arr = from_json(posts.read())
+
+    assert len(posts_arr) == 0
