@@ -149,3 +149,64 @@ def test_create_health_post(test_db):
     assert post_content[0]["author"] == "Nestor@example.com"
     assert post_content[0]["topics"] == ["Health"]
     assert post_content[0]["comments"][0]["content"] == "this is comment from Mary"
+
+
+def test_expired_post(test_db):
+    client = TestClient(app())
+    insert_users(client)
+
+    EXPIRED_POST = {
+        "title": "post title",
+        "message": "this post is written by Nestor for testing",
+        "topics": ["Health"],
+        "expiry_timestamp": str(datetime.now()),
+    }
+
+    # Nestor writes a health post
+    access_token = create_access_token({"sub": "Nestor@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+
+    post = client.post(
+        "/posts",
+        json=EXPIRED_POST,
+        headers=headers,
+    )
+    assert post.status_code == 201
+
+    # getting the health posts
+    health_post = client.get(
+        "/posts/?topic=Health",
+        headers=headers,
+    )
+
+    post_content = from_json(health_post.read())
+
+    assert health_post.status_code == 200
+    assert post_content[0]["message"] == "this post is written by Nestor for testing"
+    assert post_content[0]["author"] == "Nestor@example.com"
+    assert post_content[0]["topics"] == ["Health"]
+
+    # Mary comments on Nestor live post failure
+
+    access_token = create_access_token({"sub": "Mary@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+    response = client.post(
+        "/posts/1/comments",
+        json={"content": "this is comment from Mary"},
+        headers=headers,
+    )
+
+    assert response.status_code == 409
+
+    # getting the health posts with no comments
+    health_post = client.get(
+        "/posts/?topic=Health",
+        headers=headers,
+    )
+
+    post_content = from_json(health_post.read())
+    assert health_post.status_code == 200
+    assert post_content[0]["message"] == "this post is written by Nestor for testing"
+    assert post_content[0]["author"] == "Nestor@example.com"
+    assert post_content[0]["topics"] == ["Health"]
+    assert post_content[0]["comments"] == []
