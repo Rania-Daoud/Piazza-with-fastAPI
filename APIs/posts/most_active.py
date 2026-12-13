@@ -1,8 +1,10 @@
+from sqlalchemy.orm import Session
+
 from DB import models
 from sqlalchemy import or_
 from datetime import datetime
 from utils.post import FullPost
-from DB.database import SessionLocal
+from DB.database import get_db
 from fastapi import Depends, APIRouter
 from Authentication.JWT import get_current_user
 
@@ -13,8 +15,8 @@ router = APIRouter()
 def get_most_active(
     topic: str,
     current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
-    db = SessionLocal()
     try:
         filter_list = [models.Post.topics.contains(topic)]
 

@@ -1,21 +1,23 @@
+from sqlalchemy.orm import Session
+
 from DB import models
 from utils import user
-from DB.database import SessionLocal
+from DB.database import get_db
 from sqlalchemy.exc import IntegrityError
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from Authentication.hash import hash_password
 
 router = APIRouter()
 
 
 @router.post("/register", status_code=201)
-def register(user: user.UserRegister):
+def register(user: user.UserRegister, db: Session = Depends(get_db)):
     user_model = models.User(
         name=user.name,
         email_address=user.email_address,
         hashed_password=hash_password(user.password),
     )
-    db = SessionLocal()
+
     try:
         db.add(user_model)
         db.commit()

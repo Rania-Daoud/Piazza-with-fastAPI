@@ -1,7 +1,9 @@
+from sqlalchemy.orm import Session
+
 from DB import models
+from DB.database import get_db
 from utils import user
-from DB.database import SessionLocal
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from Authentication.hash import verify_password
 from Authentication.JWT import create_access_token
 
@@ -9,8 +11,7 @@ router = APIRouter()
 
 
 @router.post("/login", status_code=200)
-def login(user: user.UserRegister):
-    db = SessionLocal()
+def login(user: user.UserRegister, db: Session = Depends(get_db)):
     try:
         matching_user = (
             db.query(models.User)

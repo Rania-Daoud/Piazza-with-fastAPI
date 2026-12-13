@@ -1,7 +1,9 @@
+from sqlalchemy.orm import Session
+
 from DB import models
 from datetime import datetime
 from sqlalchemy import update
-from DB.database import SessionLocal
+from DB.database import get_db
 from utils.post import ReactionCreate
 from APIs.posts.fetch_one import get_post
 from Authentication.JWT import get_current_user
@@ -15,13 +17,13 @@ def react(
     post_id: int,
     current_user: models.User = Depends(get_current_user),
     reaction: ReactionCreate = None,
+    db: Session = Depends(get_db),
 ):
     react_model = models.reactions(
         user=current_user.email_address,
         post_id=post_id,
         type=reaction.type,
     )
-    db = SessionLocal()
     try:
         post = get_post(post_id)
         if not post:
