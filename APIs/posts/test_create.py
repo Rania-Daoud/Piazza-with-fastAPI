@@ -187,13 +187,21 @@ def test_expired_post(test_db):
     assert post_content[0]["topics"] == ["Health"]
     assert post_content[0]["status"] == "INACTIVE"
 
-    # Mary comments on Nestor live post failure
+    # Mary comments and reaction on Nestor live post failure
 
     access_token = create_access_token({"sub": "Mary@example.com"})
     headers = {"Authorization": f"Bearer {access_token}"}
     response = client.post(
         "/posts/1/comments",
         json={"content": "this is comment from Mary"},
+        headers=headers,
+    )
+
+    assert response.status_code == 409
+
+    response = client.put(
+        "/posts/1/reaction",
+        json={"type": "DISLIKE"},
         headers=headers,
     )
 
@@ -211,3 +219,5 @@ def test_expired_post(test_db):
     assert post_content[0]["author"] == "Nestor@example.com"
     assert post_content[0]["topics"] == ["Health"]
     assert post_content[0]["comments"] == []
+    assert post_content[0]["dislikes"] == 0
+    assert post_content[0]["likes"] == 0
