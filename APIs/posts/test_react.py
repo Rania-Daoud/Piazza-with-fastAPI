@@ -71,7 +71,7 @@ def test_post_reaction_success(test_db):
         headers=headers,
     )
     post = from_json(post.read())
-    assert post["likes"] == 1
+    assert post["likes"] == 2
     assert post["dislikes"] == 0
     assert post["comments"] == []
 

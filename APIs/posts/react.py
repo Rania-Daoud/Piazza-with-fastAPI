@@ -41,8 +41,8 @@ def react(
         duplicate_reaction = (
             db.query(models.reactions)
             .filter(
-                models.reactions.post_id == post_id
-                and models.reactions.user == current_user
+                models.reactions.post_id == post_id,
+                models.reactions.user == current_user.email_address,
             )
             .first()
         )
