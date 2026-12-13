@@ -9,7 +9,7 @@ from DB import models
 class PostCreate(BaseModel):
     title: str = Field(min_length=3, max_length=50)
     message: str = Field(min_length=3, max_length=100)
-    topics: str
+    topics: set
     expiry_timestamp: datetime
 
 

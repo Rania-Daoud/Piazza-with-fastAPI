@@ -1,5 +1,5 @@
 from DB.database import Base
-from sqlalchemy import Column, String, Integer, TIMESTAMP
+from sqlalchemy import Column, PickleType, String, Integer, TIMESTAMP, ARRAY
 
 
 class User(Base):
@@ -18,7 +18,7 @@ class Post(Base):
     author = Column(String, nullable=False)
     title = Column(String, nullable=False)
     message = Column(String, nullable=False)
-    topics = Column(String, nullable=False)
+    topics = Column(PickleType, nullable=False)
     creation_timestamp = Column(TIMESTAMP, nullable=False)
     expiry_timestamp = Column(TIMESTAMP, nullable=False)
     status = Column(String, nullable=False)

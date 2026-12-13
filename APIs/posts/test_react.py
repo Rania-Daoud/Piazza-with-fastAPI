@@ -24,7 +24,7 @@ def create_post(user):
     return {
         "title": f"{user} post",
         "message": f"this post is written by {user} for testing",
-        "topics": "Tech",
+        "topics": ["Tech"],
         "expiry_timestamp": "2026-12-15T10:41:38.322Z",
     }
 
