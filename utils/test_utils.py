@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from main import create_app
 from sqlalchemy import create_engine
@@ -5,6 +7,7 @@ from DB.database import Base, get_db
 from sqlalchemy.orm import sessionmaker
 
 SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
+os.environ["JWT_SECRET"] = "test-only-secret-not-for-deployment-123456789"
 
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}

@@ -17,7 +17,6 @@ def create_post(
     post: PostCreate = None,
     db: Session = Depends(get_db),
 ):
-
     post_model = models.Post(
         author=current_user.email_address,
         title=post.title,

@@ -4,10 +4,11 @@ from DB import models, database
 from APIs.auth import login, register
 from APIs.posts import fetch, react, create, comment, fetch_one, most_active
 
+app = FastAPI()
+
 
 def create_app(engine):
     models.Base.metadata.create_all(bind=engine)
-    app = FastAPI()
 
     app.include_router(health.router, prefix="/health")
     app.include_router(register.router, prefix="/auth")

@@ -1,8 +1,9 @@
 import os
 import jwt
+from sqlalchemy.orm import Session
 from DB import models
 from dotenv import load_dotenv
-from DB.database import SessionLocal
+from DB.database import get_db
 from fastapi import Depends, HTTPException
 from jwt.exceptions import InvalidTokenError
 from datetime import datetime, timezone, timedelta
@@ -30,7 +31,9 @@ def create_access_token(data: dict):
 
 def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
 ):
+
     if credentials is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
 
@@ -52,7 +55,6 @@ def get_current_user(
     except InvalidTokenError:
         raise HTTPException(status_code=401, detail="Invalid token")
 
-    db = SessionLocal()
     user = db.query(models.User).filter(models.User.email_address == email).first()
 
     if user is None:
