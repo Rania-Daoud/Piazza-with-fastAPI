@@ -1,0 +1,75 @@
+from pydantic_core import from_json
+
+from utils.test_utils import app, test_db
+from fastapi.testclient import TestClient
+from Authentication.JWT import create_access_token
+
+
+def insert_users(client):
+
+    def user_json(name: str):
+        return {
+            "name": name,
+            "email_address": f"{name}@example.com",
+            "password": f"secret{name}",
+        }
+
+    [
+        client.post("/auth/register", json=user)
+        for user in map(user_json, ["Olga", "Nick", "Mary", "Nestor"])
+    ]
+
+
+def test_post_reaction_success(test_db):
+    client = TestClient(app())
+    insert_users(client)
+
+    def create_post(user):
+        return {
+            "title": f"{user} post",
+            "message": f"this post is written by {user} for testing",
+            "topics": "Tech",
+            "expiry_timestamp": "2026-12-15T10:41:38.322Z",
+        }
+
+    # Mary creating post
+
+    access_token = create_access_token({"sub": "Mary@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+    post = client.post(
+        "/posts",
+        json=create_post("Mary"),
+        headers=headers,
+    )
+
+    reaction = {"type": "LIKE"}
+
+    # Nick likes Mary’s post
+    access_token = create_access_token({"sub": "Nick@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+
+    client.put(
+        "/posts/1/reaction",
+        json=reaction,
+        headers=headers,
+    )
+
+    # Olga likes Mary’s post
+    access_token = create_access_token({"sub": "Olga@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+
+    client.put(
+        "/posts/1/reaction",
+        json=reaction,
+        headers=headers,
+    )
+
+    # make sure we exactly have two reactions
+    post = client.get(
+        "/posts/1/",
+        headers=headers,
+    )
+    post = from_json(post.read())
+    assert post["likes"] == 1
+    assert post["dislikes"] == 0
+    assert post["comments"] == []

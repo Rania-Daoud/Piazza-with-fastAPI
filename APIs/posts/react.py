@@ -24,15 +24,15 @@ def react(
         type=reaction.type,
     )
     try:
-        post = get_post(post_id)
+        post = get_post(post_id, current_user, db)
         if not post:
             raise HTTPException(status_code=404, detail="Error: Post not found")
-        if datetime.now() > post.expiry_timestamp:
+        if datetime.now() > post["expiry_timestamp"]:
             raise HTTPException(
                 status_code=409,
                 detail="Error: This post expired, you can no longer react",
             )
-        if post.author == current_user.email_address:
+        if post["author"] == current_user.email_address:
             raise HTTPException(
                 status_code=403,
                 detail="Error: Users can't react to their own posts",
@@ -45,13 +45,12 @@ def react(
                 and models.reactions.user == current_user
             )
             .first()
-            .id
         )
 
         if duplicate_reaction:
             statement = (
                 update(models.reactions)
-                .where(models.reactions.id == duplicate_reaction)
+                .where(models.reactions.id == duplicate_reaction.id)
                 .values(type=reaction.type)
             )
             db.execute(statement)
