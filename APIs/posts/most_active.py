@@ -2,7 +2,7 @@ from DB import models
 from sqlalchemy import or_
 from datetime import datetime
 from DB.database import get_db
-from utils.post import FullPost
+from utils.post import PostWithReactins
 from sqlalchemy.orm import Session
 from fastapi import Depends, APIRouter
 from Authentication.JWT import get_current_user
@@ -24,7 +24,7 @@ def get_most_active(
             .filter(or_(*filter_list))
             .filter(models.Post.expiry_timestamp > datetime.now())
         )
-        top_post: FullPost = {}
+        top_post: PostWithReactins = {}
 
         for post in posts:
             reaction = (
