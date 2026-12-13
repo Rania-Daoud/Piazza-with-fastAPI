@@ -1,9 +1,7 @@
-from datetime import datetime, timezone
-import os
-from fastapi.testclient import TestClient
-import jwt
-from Authentication.JWT import ALGORITHM, SECRET_KEY, create_access_token
+from datetime import datetime
 from utils.test_utils import app, test_db
+from fastapi.testclient import TestClient
+from Authentication.JWT import create_access_token
 
 
 def insert_users(client):
@@ -42,19 +40,45 @@ def test_post_creation_auth_failure(test_db):
 def test_post_creation_success(test_db):
     client = TestClient(app())
     insert_users(client)
-    CREATE_POST = {
-        "title": "string",
-        "message": "string",
-        "topics": "string",
-        "expiry_timestamp": "2026-12-15T10:41:38.322Z",
-    }
 
+    def create_post(user):
+        return {
+            "title": f"{user} post",
+            "message": f"this post is written by {user} for testing",
+            "topics": "Tech",
+            "expiry_timestamp": "2026-12-15T10:41:38.322Z",
+        }
+
+    # Olga
     access_token = create_access_token({"sub": "Olga@example.com"})
     headers = {"Authorization": f"Bearer {access_token}"}
 
     post = client.post(
         "/posts",
-        json=CREATE_POST,
+        json=create_post("Olga"),
+        headers=headers,
+    )
+    assert post.status_code == 201
+
+    # Nick
+    access_token = create_access_token({"sub": "Nick@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+
+    post = client.post(
+        "/posts",
+        json=create_post("Nick"),
+        headers=headers,
+    )
+    assert post.status_code == 201
+
+    # Mary
+
+    access_token = create_access_token({"sub": "Mary@example.com"})
+    headers = {"Authorization": f"Bearer {access_token}"}
+
+    post = client.post(
+        "/posts",
+        json=create_post("Mary"),
         headers=headers,
     )
     assert post.status_code == 201

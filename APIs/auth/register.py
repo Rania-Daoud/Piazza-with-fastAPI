@@ -1,11 +1,10 @@
-from sqlalchemy.orm import Session
-
 from DB import models
 from utils import user
 from DB.database import get_db
+from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-from fastapi import APIRouter, Depends, HTTPException
 from Authentication.hash import hash_password
+from fastapi import Depends, APIRouter, HTTPException
 
 router = APIRouter()
 

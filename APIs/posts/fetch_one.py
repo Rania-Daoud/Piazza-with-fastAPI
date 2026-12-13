@@ -1,7 +1,6 @@
-from sqlalchemy.orm import Session
-
 from DB import models
 from DB.database import get_db
+from sqlalchemy.orm import Session
 from Authentication.JWT import get_current_user
 from fastapi import Depends, APIRouter, HTTPException, HTTPException
 

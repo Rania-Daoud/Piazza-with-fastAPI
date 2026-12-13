@@ -1,6 +1,6 @@
-from fastapi.testclient import TestClient
 import pytest
 from utils.test_utils import app, test_db
+from fastapi.testclient import TestClient
 
 
 def test_registration_success(test_db):

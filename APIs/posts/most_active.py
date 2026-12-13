@@ -1,10 +1,9 @@
-from sqlalchemy.orm import Session
-
 from DB import models
 from sqlalchemy import or_
 from datetime import datetime
-from utils.post import FullPost
 from DB.database import get_db
+from utils.post import FullPost
+from sqlalchemy.orm import Session
 from fastapi import Depends, APIRouter
 from Authentication.JWT import get_current_user
 

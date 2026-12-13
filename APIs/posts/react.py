@@ -1,9 +1,8 @@
-from sqlalchemy.orm import Session
-
 from DB import models
 from datetime import datetime
 from sqlalchemy import update
 from DB.database import get_db
+from sqlalchemy.orm import Session
 from utils.post import ReactionCreate
 from APIs.posts.fetch_one import get_post
 from Authentication.JWT import get_current_user

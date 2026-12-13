@@ -1,10 +1,9 @@
-from sqlalchemy.orm import Session
-
 from DB import models
 from datetime import datetime
+from DB.database import get_db
 from utils.post import PostCreate
 from sqlite3 import IntegrityError
-from DB.database import get_db
+from sqlalchemy.orm import Session
 from Authentication.JWT import get_current_user
 from fastapi import Depends, APIRouter, HTTPException
 
