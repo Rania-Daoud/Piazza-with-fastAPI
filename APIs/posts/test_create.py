@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from pydantic_core import from_json
 from utils.test_utils import app, test_db
@@ -159,7 +159,7 @@ def test_expired_post(test_db):
         "title": "post title",
         "message": "this post is written by Nestor for testing",
         "topics": ["Health"],
-        "expiry_timestamp": str(datetime.now()),
+        "expiry_timestamp": str(datetime.now() - timedelta(seconds=1)),
     }
 
     # Nestor writes a health post
@@ -185,6 +185,7 @@ def test_expired_post(test_db):
     assert post_content[0]["message"] == "this post is written by Nestor for testing"
     assert post_content[0]["author"] == "Nestor@example.com"
     assert post_content[0]["topics"] == ["Health"]
+    assert post_content[0]["status"] == "INACTIVE"
 
     # Mary comments on Nestor live post failure
 

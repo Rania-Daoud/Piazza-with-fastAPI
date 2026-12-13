@@ -1,5 +1,5 @@
 from DB import models
-from sqlalchemy import or_
+from sqlalchemy import or_, text
 from datetime import datetime
 from DB.database import get_db
 from utils.post import PostWithReactins
@@ -17,6 +17,13 @@ def get_most_active(
     db: Session = Depends(get_db),
 ):
     try:
+        # first make sure status is updated so we would de-activate inactive posts
+        db.execute(
+            text(
+                "UPDATE posts SET status = 'INACTIVE' WHERE expiry_timestamp<CURRENT_TIMESTAMP"
+            )
+        )
+
         posts = db.query(models.Post).filter(
             models.Post.expiry_timestamp > datetime.now()
         )

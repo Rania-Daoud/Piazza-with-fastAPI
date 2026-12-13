@@ -1,6 +1,6 @@
 import urllib
 
-from sqlalchemy import column
+from sqlalchemy import column, text
 
 from DB import models
 from DB.database import get_db
@@ -20,6 +20,13 @@ def getposts(
     status: str = None,
 ):
     try:
+        # first make sure status is updated so we would de-activate inactive posts
+        db.execute(
+            text(
+                "UPDATE posts SET status = 'INACTIVE' WHERE expiry_timestamp<CURRENT_TIMESTAMP"
+            )
+        )
+
         posts_query = db.query(models.Post)
 
         if status:

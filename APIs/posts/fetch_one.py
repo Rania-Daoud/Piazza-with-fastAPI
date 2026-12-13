@@ -1,3 +1,7 @@
+from datetime import datetime
+
+from sqlalchemy import text
+
 from DB import models
 from DB.database import get_db
 from sqlalchemy.orm import Session
@@ -16,6 +20,12 @@ def get_post(
     db: Session = Depends(get_db),
 ):
     try:
+        # first make sure status is updated so we would de-activate inactive posts
+        db.execute(
+            text(
+                "UPDATE posts SET status = 'INACTIVE' WHERE expiry_timestamp<CURRENT_TIMESTAMP"
+            )
+        )
         post = db.query(models.Post).filter(models.Post.id == post_id).first()
         if post is None:
             raise HTTPException(status_code=404, detail="post not found")
@@ -25,6 +35,7 @@ def get_post(
         fullpost: FullPost = dict(
             post.__dict__, likes=likes_cnt, dislikes=dislikes_cnt, comments=comments
         )
+
         return fullpost
     finally:
         db.close()
