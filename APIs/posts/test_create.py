@@ -1,7 +1,10 @@
 from datetime import datetime
+
+from pydantic_core import from_json
 from utils.test_utils import app, test_db
 from fastapi.testclient import TestClient
 from Authentication.JWT import create_access_token
+import numpy
 
 
 def insert_users(client):
@@ -82,3 +85,13 @@ def test_post_creation_success(test_db):
         headers=headers,
     )
     assert post.status_code == 201
+
+    all_posts = client.get(
+        "/posts",
+        headers=headers,
+    )
+    assert len(from_json(all_posts.read())) == 3
+    for post in from_json(all_posts.read()):
+        assert post["likes"] == 0
+        assert post["dislikes"] == 0
+        assert post["comments"] == []
