@@ -1,0 +1,451 @@
+commit 57473b0c67db89458e011ebc4c0f814d6bf7dd1a
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Mon Dec 14 00:54:31 2026 +0000
+
+    update containers contents to fix image creation, we pointed to the incorrect root directory, not pushing the docker image and needed to fix authentication so node would deploy successfully as not root
+
+commit 8b2bf05b77e6c04ac1f9fc072bae4c2eba0b928b
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 22:39:55 2026 +0000
+
+    update dockerfile and add cloudbuild.yaml files to fix build
+
+commit 03228790a07669b7ae3812db4cfec7fa9f17ec8b
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 18:35:29 2026 +0000
+
+    create docker and k8s containers config files
+
+commit 13eb65a26a94e138d425aaa79cd4cd55b33a9be7
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:52:38 2026 +0000
+
+    testing most active post
+    
+    TC20    Mary’s post is the most-active Tech post while the relevant Tech posts remain live
+
+commit c72650697dd821cfc92f3438ad370a1a669d5e48
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:41:39 2026 +0000
+
+    make sure filtering inactive posts is successful
+    
+    TC19    Expired-post browsing for Sport returns an empty list when none exist
+
+commit 99803ed47ff0b532856ebd5e106ffd60d4802083
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:39:01 2026 +0000
+
+    make sure reacting to expired posts also fails
+    
+    TC17    Mary’s attempted reaction after its expiry is rejected
+
+commit 86d0f31d2fc81eddb6dff492eaf8021e79a8ebd0
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:36:15 2026 +0000
+
+    make sure posts status gets updated with every API call
+
+commit e1aa87b41a8bbbac3351dff239371ada417b64b3
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:21:04 2026 +0000
+
+    testing fetching inactive posts succeeds but no comments can be added
+    
+    TC17    Mary’s attempted reaction after its expiry is rejected
+    TC18    The expired Health post remains readable with its existing comment
+
+commit 9506fcb2e48b77dda5fbc90fc0ec15c08efc2d6d
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:11:15 2026 +0000
+
+    making sure commenting  to health post succeeds
+    
+    TC16    Mary comments on Nestor’s live Health post
+
+commit 20d8ad9c1571b138a002a365c47d8fe4c86d76ff
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:07:14 2026 +0000
+
+    add test coversage for retrieveing health posts only
+    
+    TC15    Health browsing returns the appropriate Health post
+
+commit 5b0b2f82b716c99e7173373ae3e6a16a0efa9149
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 16:01:06 2026 +0000
+
+    test successfully creating a health post
+    
+    TC14    Nestor creates a Health post
+
+commit 3c5cd8b07f109e2114636fcd75c46a04adf15e29
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 15:45:02 2026 +0000
+
+    add unit testing for fetching one or many posts with the correct reactions and comments count
+    this test has proven successful by capturing actual errors in the code
+    
+    TC13    Browsing returns the correct reaction counts and comments
+
+commit d86e1a20c08d98883f3d7b54e0d302dc590ed577
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 15:03:48 2026 +0000
+
+    add correct filtering for most active post
+    
+    add optional topic and status filters for getposts
+
+commit f0e0bd7fdfc51a1b5b60f902ca2fbeabdd45a6a1
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 13:47:37 2026 +0000
+
+    change topics type from string to array
+    this provide easier access to topics types for filtering and validating values
+
+commit 5f801c260fdd882981c64fa8a1b360907f612ec2
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 13:25:01 2026 +0000
+
+    add unit testing for successful comments
+    
+    TC12    Nick and Olga each add at least two comments to Mary’s post
+
+commit ed99d468275075ce70b82678aa80a78b1af45a42
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 12:46:54 2026 +0000
+
+    add unit testing for attempting to react to your own post
+    
+    TC11    Mary’s attempt to like her own post is rejected
+
+commit e988a1f8a1d9016e07f546b61d09c37b43103788
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 12:40:34 2026 +0000
+
+    add unit testing for one user reacting to multiple posts
+    
+    TC09    Nestor likes Nick’s post and dislikes Mary’s post
+
+commit a6dd1c25f57acc5045748ea0f24fe8d6fb34c1bb
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 12:35:36 2026 +0000
+
+    add successful reactions test
+    
+    TC08    Nick and Olga like Mary’s post
+
+commit 8be6f3d010dc63220cad82c9db670c224ea47b74
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 12:34:46 2026 +0000
+
+    make sure getting one post also includes comments and reactions on this post
+    
+    before we would return only the post content, since reactions and comments are added in their own table then need to be joined manually
+
+commit 2f206c00b9372d0ab49e433fef6c4d0854ce3ae8
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 12:04:05 2026 +0000
+
+    add test for reading posts
+    TC07    Tech browsing returns three posts with no initial reactions or comments
+
+commit 55a17bacaae9e0685907adda61b6e5f4d5c65924
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 12:03:02 2026 +0000
+
+    make sure getting posts also returns comments and reactino counts
+    
+    before we would just return the post author, title, message, topics, status and timestamps
+    since reactions and comments are in a separate table they need to be joined manually
+
+commit bce5cc3d38ebd72fd23127902153cb4156841a5e
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 11:02:09 2026 +0000
+
+    add more posts to the DB for querying
+    TC05    Nick creates another Tech post
+    TC06    Mary creates another Tech post
+
+commit 5fa69e06e4708ae4315c5000bdd686874207f33e
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 10:53:50 2026 +0000
+
+    add unit test for successful post creation
+    TC04: Olga creates a Tech post with an expiry timestamp
+    this test proven useful as it uncovered an error in the code implementation where the get_db was not utilised during user verification
+
+commit 290a46d61d8a1dddd59f81676c0001c6c5f02993
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 09:23:07 2026 +0000
+
+    add post creation authorization failure uni test
+    
+    TC03: Olga’s request without a token is rejected
+
+commit 18294d4a288eb33e927df2107244c25586e2da4b
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 09:10:44 2026 +0000
+
+    cleanups: move test utils to utils folder and rename testing function to more descriptive names
+
+commit b892afd0a2f6bfdbb07d4ea6abfe856ac900267e
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 09:05:42 2026 +0000
+
+    add login unit testing
+    
+    TC02: All four users log in and receive tokens
+
+commit 9da5fc8a08c2f31e0ee5ac884eaa75d94b55616e
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 08:23:42 2026 +0000
+
+    add registeration uni testing
+    
+    TC01: Olga, Nick, Mary and Nestor register successfully
+
+commit 58f02e3ca6424e1e11e3ff6bf9f4c0eb33f2a9e7
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 08:03:10 2026 +0000
+
+    use get_db() function instead of manually calling the DB
+    Use create_app() function instead of directly creating routers
+    
+    this will be useful for unit testing so we can override these fuctions with dummy/testing functions
+
+commit 5f1d8c624d6243661224072be8425bf6f1e07025
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sun Dec 13 07:01:56 2026 +0000
+
+    move auth API to child directory and rename home -> health to reflect functinality
+
+commit 5aeb2beb6514fe23c268dca173be09e595138981
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 22:32:08 2026 +0000
+
+    make sure only logged in users can view posts, most active post or retrive post by id
+
+commit 1de746c84b1a22c679c91837e9e95333da29a9a0
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 22:28:37 2026 +0000
+
+    add status codes recommended values
+
+commit ca69759c8df5db7d614482c8e96595ab5e18c21d
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 22:23:51 2026 +0000
+
+    make sure reactions values are restricted to LIKE or DISLIKE otherwise returns error code 422
+
+commit 9d6c9ff69fa8d7a09311b924c788186552bd90b5
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 22:17:41 2026 +0000
+
+    make sure users can't react to their own posts
+
+commit 03ede1e686ad6377a7fed28015270e0357371241
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 22:14:43 2026 +0000
+
+    return only active posts for most active post
+
+commit 9904498a15e3941f5747b93a169b8f0ffd0a5091
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 21:50:07 2026 +0000
+
+    surface different error codes instead of just exception
+
+commit e46aa28ca1e6cbe42335b6c3e8d2a67687841467
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 21:49:00 2026 +0000
+
+    make sure users can only react once to a post
+    
+    we do so by querying the DB and getting matching reactions, if there are any then we update them, if not create a new one
+
+commit 174e7ab9ca144885576c2a8b961099a6af5aa004
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 21:25:07 2026 +0000
+
+    Make sure users can react only to existing active posts
+
+commit 994e33b3804a832b76c263119133d1d78886d0d9
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 21:23:28 2026 +0000
+
+    Make sure users can only comment on existing active posts
+
+commit 09e96516dbdba05645e18264bad18d6f59905f8c
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 21:13:11 2026 +0000
+
+    change the integrity error in comments creation to a generic excpetion
+    since one user is allowed to add multiple comments and there is no uniquness requirements checking for integrity errors is not valuable
+    adding exceptions check for network failures instead
+
+commit b812b1f07664a74a98baea1147678454115395e2
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 21:06:49 2026 +0000
+
+    raise 401 error code if the user enters wrong email or password
+    
+    Here we have an opportunity to give the user a hint if password_verification fails to have the error message "wrong password" but this can be a security breach and a violation of users privacy by exposing registered emails
+    It's better to leave a generic error message the doesn't reveal that email address exists
+
+commit 53e9b383b0da91bf69539117d8d45d6401124bdf
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 20:56:44 2026 +0000
+
+    make sure email_addresses are unique
+    
+    For registration validation we are using pydantic to make sure emailaddresses are valid email and passwords are atleast 6 chars
+    breaking these validation would result in Error: Unprocessable Content (code:422)
+    
+    the remaining validation is to make sure each user is unique, for this prupose we are relying on emailaddresses
+    breaking this validation would result in IntegrityError (code:409)
+    
+    for any other registration failure (example:network error) we raise status code 500 with the error message printed
+
+commit 301c8c58404ac444f62c674712d947f4d4789502
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 12:17:19 2026 +0000
+
+    implement an API to get the most active post
+    the most active post is the one with most reactions, recently created, lowest id (in order)
+
+commit cb78e187df0d1c7976fa17a5d05e4c9add2c3a09
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 10:04:51 2026 +0000
+
+    add API to comment on posts
+
+commit c2cdd90aff860a5deb973f6ecf7571d0456188d7
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 09:59:02 2026 +0000
+
+    add API to react to posts
+
+commit 6441facfb2107590cdabc27d8c2d49174555d482
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 09:39:00 2026 +0000
+
+    add API to fetch one post
+
+commit 4f2ddb04f2bc23fcf40bc625579a332c5d9a0968
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Sat Dec 12 09:23:53 2026 +0000
+
+    Add API to fecth all posts GET /posts/
+
+commit b778317ff4ca3cf9f75cf959aa6c08c41b148ef5
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Wed Dec 9 00:13:33 2026 +0000
+
+    add API to create new posts
+    
+    the API makes sure the user is authenticated first then gets the author from the decoded token
+
+commit 449c060698ab7a1087a932ed4cef5212f54900d1
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 23:44:46 2026 +0000
+
+    separate comments and reactions in a different table
+    
+    we need every comment and reaction authors registered, so we must separate them in their own tables
+    the other option would be a json object, but it comes with a lot of downsides:
+    * creation would require an unnecessarily complicated object with empty comments and reactions
+    * a lot of modifications to the DB (with every reaction and comment) which is expensive
+
+commit 4d4596cff05c688e47af3cc355b30ed1656d1293
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 23:33:33 2026 +0000
+
+    fix router names to point to authentication and make sure JWT_SECRET is passed properly
+
+commit e3a8c41f3b7cadcb0c1bfe3616668842e58ed580
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 23:11:20 2026 +0000
+
+    create posts table
+    
+    users should be able to create, view like and dislike posts
+    APIs to provide the functionality will be added
+
+commit 9b6ee73016e7ed94938d76b7132d2c6b440fcab3
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 23:01:19 2026 +0000
+
+    add helper function to verify JWT token
+    
+    the JWT token should be passed to all APIs after logging in, which raises the question "how do we make sure this token is valid and not a hack  attempt?"
+    this function decodes the JWt token and gets the email address added as a payload and makes sure that the emailaddress exists in our DB
+
+commit f316ea8cacd644369a03688e616ddd8f5d4bb341
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 22:34:03 2026 +0000
+
+    create JWT access tokens
+    
+    the current setup we have now can work if our service is only login and register but no service is actually only login and register, later on we will add more APIs
+    with each API we need to make sure that the user is logged in and in an active session, for this we are using JWT tokens
+
+commit 7f5b664eded9b42a1d8efc2fbc8eba733aae37a5
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 15:13:16 2026 +0000
+
+    using formatters to make the code easier to read
+
+commit d0d9f17dfea4e6458ab0e83bb845cfc58da61bba
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 15:00:00 2026 +0000
+
+    using hashed passwords instead of plain strings
+    
+    previously we used only plain strings we are now replacing it with hashes which is highly recommended for:
+    * extra data protection incase of DB breach
+    * making user info on a need to know basis incase of employee data theft
+    
+    verified hashing working properly by querying the DB
+    example entry: 1|string|user@example.com|$argon2id$v=19$m=65536,t=3,p=4$ZoHql6jSUr+BdkrNLFvhYg$KBCIbwv1/RC5x9FZ/tj/P5gHDKnJ+8hw9jc7arr8xKg
+
+commit e2571b8e1c6f2cbd0a4f64f66d86ed48ee0939ae
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 00:07:56 2026 +0000
+
+    clean up repo by removing accidentally added __Pycache files
+
+commit 646503676be4b147f894ecd7d0f531b74f63aff0
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Tue Dec 8 00:00:49 2026 +0000
+
+    switch from json files to SQLAlchemy
+    
+    previously we were depending only on json files for storing user data, which is not secure and absolutely not scalable
+    now we switched to SQLAlchemy which makes managing the DB smoother, scaling easier and data more secure
+
+commit 59e1d04ac62017a27c3532455a446f17893e4ed7
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Mon Dec 7 16:38:11 2026 +0000
+
+    add documentation structure as recommended by assignment brief
+
+commit 5214502b05953aa0dc12f8d48ac203ca02ee7390
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Thu Dec 3 17:15:49 2026 +0000
+
+    add basic login and register with json files
+    these method are 100% unreliable and we are storing the passwords and login data without any hashing, but it will serve as a starting point where we can optimize
+    next:using DB instead of JSON files
+
+commit 2b1d3774179990e61cf63416c7b24227b9f9002c
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Wed Dec 2 17:17:13 2026 +0000
+
+    add a high level sekeleton and basic requirements
+
+commit b3a708415ff7395410c59a36d97c35f3342e8644
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Mon Nov 30 22:19:28 2026 +0000
+
+    Initial commit
