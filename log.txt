@@ -1,3 +1,20 @@
+commit 9c57c8bf8879dfd751fe4b7f400af739cc82f5da
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Mon Dec 14 07:06:12 2026 +0000
+
+    add proof of working deployment
+    add README file with basic deployment instructions
+
+commit cde9ef1067cc0371855d6ce4ee6a384ec832643b
+Author: Rania Daoud <rania.a.dawod@gmail.com>
+Date:   Mon Dec 14 02:58:58 2026 +0000
+
+    update containers deployment file to:
+    * include two replicas
+    * the correct port
+    * properly mounting the DB
+    * adding JWT token
+
 commit 57473b0c67db89458e011ebc4c0f814d6bf7dd1a
 Author: Rania Daoud <rania.a.dawod@gmail.com>
 Date:   Mon Dec 14 00:54:31 2026 +0000
