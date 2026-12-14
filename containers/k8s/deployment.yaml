@@ -2,8 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: fastapi
+  namespace: default
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: fastapi
@@ -17,28 +18,61 @@ spec:
         runAsUser: 1000
         seccompProfile:
           type: RuntimeDefault
+      
+      initContainers:
+      - name: copy-code
+        image: europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v2
+        command: ["sh", "-c", "cp -R /app/. /writable-app/"]
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: app-storage
+          mountPath: /writable-app
+
       containers:
-        - name: fastapi
-          image: europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v2
-          ports:
-            - name: http
-              containerPort: 8080
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop: [ALL]
-          resources:
-            requests:
-              cpu: 250m
-              memory: 512Mi
-            limits:
-              cpu: 250m
-              memory: 512Mi
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: http
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: http
+      - name: fastapi
+        image: europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v2
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: fastapi-secrets
+              key: JWT_SECRET
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 250m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: app-storage
+          mountPath: /app
+      
+      volumes:
+      - name: app-storage
+        emptyDir: {}
+
