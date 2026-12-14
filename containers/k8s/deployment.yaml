@@ -1,4 +1,4 @@
-apiVersion: piazza/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: fastapi
@@ -14,11 +14,12 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: fastapi
-          image: PIAZZA_IMAGE
+          image: europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v2
           ports:
             - name: http
               containerPort: 8080

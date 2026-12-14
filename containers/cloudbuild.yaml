@@ -3,7 +3,12 @@ steps:
 - name: "gcr.io/cloud-builders/docker"
   args:
   - build
-  - "--tag=europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v1"
+  - "--tag=europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v2"
   - "--file=containers/Dockerfile"
   - .
+
+- name: 'gcr.io/cloud-builders/docker'
+  args:
+  - 'push'
+  - 'europe-west1-docker.pkg.dev/cc-2026-rania/piazza-containers-rania2026/fastapi:v2'
 
